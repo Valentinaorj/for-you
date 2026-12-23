@@ -1,0 +1,424 @@
+/* =========================================================
+CONTENTS
+1. Colors and base        6. Draggable items
+2. Background             7. Music player
+3. Screens and text       8. Zoom view
+4. Buttons                9. Animations
+5. Envelope              10. Reduced motion
+========================================================= */
+
+
+/* ---------- 1. Colors and base ---------- */
+
+:root {
+  --sky: #6fa3dc;
+  --cream: #fbf0dc;
+  --orange: #f77b42;
+  --green: #93a866;
+  --ink: #25303f;
+
+  /* Space above the text: change these to move things up or down */
+  --wait-top: 9vh;
+  --arrived-top: 9vh;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  height: 100%;
+  overflow: hidden;
+  font-family: Figtree, sans-serif;
+  color: var(--ink);
+  background: var(--sky);
+}
+
+
+/* ---------- 2. Background ---------- */
+
+/* Your drawing. If your file has another name, change it here. */
+#bg {
+  position: fixed;
+  inset: 0;
+  background: url("assets/bkgr.jpg") center / cover,
+              linear-gradient(var(--sky) 55%, var(--cream) 80%, var(--green) 95%);
+}
+
+/* Paper grain on top of everything */
+#grain {
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  pointer-events: none;
+  opacity: 0.28;
+  mix-blend-mode: multiply;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ----- Drifting clouds ----- */
+
+.cloud {
+  position: absolute;
+  left: 0;
+  width: 150vw;
+  height: auto;
+  animation: cloud-drift 45s linear infinite;
+  opacity: 50%;
+}
+
+/* top = height on screen, delay = where it starts */
+.cloud-high   { top: -10%;  animation-delay: -75s; }
+.cloud-middle { top: 40%; animation-delay: -5s; }
+.cloud-low    { top: 65%; animation-delay: -25s; }
+
+@keyframes cloud-drift {
+  from { transform: translateX(-100%); }
+  to   { transform: translateX(100vw); }
+}
+
+/* ---------- 3. Screens and text ---------- */
+
+/* Only the screen with the class "on" is visible */
+section {
+  position: fixed;
+  inset: 0;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  padding: calc(env(safe-area-inset-top) + var(--top, 0px)) 28px 28px;
+  text-align: center;
+}
+
+section.on {
+  display: flex;
+}
+
+#wait    { --top: var(--wait-top); }
+#arrived { --top: var(--arrived-top); }
+
+#wait {
+  justify-content: center; /* centers everything vertically */
+  --wait-top: 0px;
+}
+
+#arrived {
+  justify-content: center; /* centers everything vertically */
+  --wait-top: 0px;
+}
+
+h1 {
+  max-width: 14em;
+  font: 400 1.75rem / 1.3 "Young Serif", serif;
+}
+
+#count {
+  margin-top: 18px;
+  font-size: 1.15rem;
+  font-weight: 600;
+  width:50vw;
+}
+
+#route {
+  width: 100%;
+  max-width: 420px;
+  margin-top: 2vh;  /* was 7vh */  overflow: visible;
+}
+
+/* Flight path, city dots and flying envelope */
+#path {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2;
+  stroke-dasharray: 3 8;
+  stroke-linecap: round;
+}
+
+#route circle {
+  fill: var(--orange);
+}
+
+#mail rect,
+#mail path {
+  fill: var(--cream);
+  stroke: var(--ink);
+  stroke-width: 2;
+}
+
+#mail path {
+  fill: none;
+}
+
+#route .right {
+  text-anchor: end;
+}
+
+#route text.coords {
+  font-weight: 400;
+  font-size: 11px;
+}
+
+#route text {
+  font: 600 14px Figtree, sans-serif;
+  fill: var(--ink);
+}
+
+#hint {
+  position: absolute;
+  bottom: 14px;
+  width: 100%;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+#instruction {
+  margin-top: 18px;
+  font-size: 1.15rem;
+  font-weight: 600;
+  width:50vw;
+}
+
+
+/* ---------- 4. Buttons ---------- */
+
+button {
+  margin-top: 30px;
+  padding: 16px 30px;
+  border: 0;
+  border-radius: 40px;
+  font: 600 1.05rem Figtree, sans-serif;
+  color: var(--ink);
+  background: var(--cream);
+  box-shadow: 0 4px 0 #0002;
+}
+
+
+/* ---------- 5. Envelope ---------- */
+
+#env {
+  width: 260px;   /* size of the envelope */
+  height: auto;
+  margin-top: 2vh;
+  transition: scale 0.9s ease-in, opacity 0.9s ease-in;
+}
+
+/* added by script.js when he taps the button */
+#env.opening {
+  scale: 1.6;
+  opacity: 0;
+}
+
+
+/* ---------- 6. Draggable items ---------- */
+
+.item {
+  position: absolute;
+  background: #fffaf0;
+  box-shadow: 0 6px 18px #25303f40;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  transition: left 0.7s cubic-bezier(0.3, 1.5, 0.5, 1),
+              top 0.7s cubic-bezier(0.3, 1.5, 0.5, 1),
+              transform 0.7s cubic-bezier(0.3, 1.5, 0.5, 1),
+              scale 0.2s;
+  animation: float 3.5s ease-in-out infinite alternate;
+}
+
+/* While being dragged */
+.item.drag {
+  scale: 1.05;
+  box-shadow: 0 18px 30px #25303f55;
+  transition: none;
+  animation-play-state: paused;
+}
+
+/* Photo frame */
+.pic {
+  padding: 8px 8px 22px;
+}
+
+.item img {
+  display: block;
+  width: 100%;
+  pointer-events: none;
+}
+
+/* Shown when a photo file is not found */
+.missing {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 3 / 4;
+  font-size: 0.85rem;
+  background: #dce6ee;
+}
+
+
+/* ---------- 7. Music player ---------- */
+
+#player {
+  width: 80vw;
+  max-width: 340px;
+  overflow: hidden;
+  border-radius: 18px;
+  text-align: left;
+  background: var(--cream);
+}
+
+/* Orange top: this is where the player is dragged from */
+#handle {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px;
+  background: var(--orange);
+}
+
+#handle b {
+  font: 400 1.2rem "Young Serif", serif;
+}
+
+/* Spinning record */
+#disc {
+  flex: none;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background:
+    radial-gradient(var(--cream) 0 14%, var(--sky) 15% 38%, transparent 39%),
+    conic-gradient(var(--ink) 0 80%, #66758c 90%, var(--ink));
+  animation: spin 4s linear infinite;
+}
+
+#tracks {
+  max-height: 168px;
+  overflow-y: auto;
+  list-style: none;
+  touch-action: pan-y;
+}
+
+#tracks a {
+  display: block;
+  padding: 10px 16px;
+  border-bottom: 1px dashed #25303f30;
+  color: inherit;
+  text-decoration: none;
+}
+
+#tracks small {
+  display: block;
+  opacity: 0.75;
+}
+
+#play {
+  display: block;
+  padding: 13px;
+  font-weight: 600;
+  text-align: center;
+  color: inherit;
+}
+
+
+/* ---------- 8. Zoom view ---------- */
+
+#zoom {
+  position: fixed;
+  inset: 0;
+  z-index: 900;
+  overflow: auto;
+  padding: 60px 14px 30px;
+  background: #25303fe6;
+}
+
+#zoom[hidden] {
+  display: none;
+}
+
+#zoom img {
+  display: block;
+  width: 100%;
+  max-width: 700px;
+  margin: auto;
+  animation: pop 0.35s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+
+#zoom button {
+  position: fixed;
+  top: calc(env(safe-area-inset-top) + 10px);
+  right: 14px;
+  margin: 0;
+  padding: 9px 18px;
+}
+
+
+/* ---------- 9. Animations ---------- */
+
+/* Each screen's content rises in, one after another.
+   --loop is an optional second animation that keeps repeating. */
+section.on > *:not(.item, #hint) {
+  animation: rise 0.8s backwards, var(--loop, none 0s);
+}
+
+section.on > :nth-child(2) { animation-delay: 0.2s, 0s; }
+section.on > :nth-child(3) { animation-delay: 0.4s, 0s; }
+
+#env  { --loop: wiggle 2.4s ease-in-out 0.9s infinite; }
+#open { --loop: beat 1.4s ease-in-out 1.2s infinite; }
+
+/* Waiting screen: flying envelope and dotted route */
+#mail { animation: bob 1.6s ease-in-out infinite alternate; }
+#path { animation: dash 1s linear infinite; }
+
+/* Floating hearts */
+.heart {
+  position: fixed;
+  z-index: 950;
+  pointer-events: none;
+  color: var(--orange);
+  animation: fly 2.2s ease-out forwards;
+}
+
+@keyframes rise   { from { opacity: 0; transform: translateY(24px); } }
+@keyframes drift  { from { translate: -100% 0; } to { translate: 100vw 0; } }@keyframes bob    { from { translate: 0 -5px; } to { translate: 0 5px; } }
+@keyframes dash   { to { stroke-dashoffset: -11; } }
+@keyframes float  { to { translate: 0 -7px; } }
+@keyframes spin   { to { rotate: 360deg; } }
+@keyframes beat   { 50% { scale: 1.06; } }
+@keyframes pop    { from { opacity: 0; scale: 0.6; } }
+
+@keyframes wiggle {
+  0%, 60%, 100% { rotate: 0deg; }
+  68% { rotate: -4deg; }
+  76% { rotate: 4deg; }
+  84% { rotate: -2deg; }
+}
+
+@keyframes fly {
+  from { opacity: 1; scale: 0.4; }
+  to {
+    opacity: 0;
+    scale: 1.3;
+    translate: var(--dx) var(--dy);
+    rotate: var(--r);
+  }
+}
+
+
+/* ---------- 10. Reduced motion ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .heart,
+  .cloud {
+    display: none;
+  }
+}

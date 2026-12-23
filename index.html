@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex"> <!-- keeps the letter out of search engines -->
+  <title>A letter for you</title>
+
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:wght@400;600&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Background and moving clouds -->
+  <div id="bg">
+    <img class="cloud cloud-high"   src="assets/cloud-1.png" alt="">
+    <img class="cloud cloud-middle" src="assets/cloud-2.png" alt="">
+    <img class="cloud cloud-low"    src="assets/cloud-3.png" alt="">
+  </div>
+
+  <!-- SCREEN 1: the letter is on its way -->
+  <section id="wait">
+    <h1>You have an incoming letter!</h1>
+    <p id="count"></p>
+
+    <svg id="route" viewBox="0 0 340 160" aria-label="Letter travelling from Bogotá to Baghdad">
+      <!-- Flight path and its two ends -->
+      <path id="path" d="M25 115 Q170 -20 315 95"/>
+      <circle cx="25" cy="115" r="6"/>
+      <circle cx="315" cy="95" r="6"/>
+
+      <!-- City names and coordinates -->
+      <text x="2" y="142">Bogotá</text>
+      <text x="2" y="158" class="coords">4.7110° N, 74.0721° W</text>
+      <text x="338" y="122" class="right">Baghdad</text>
+      <text x="338" y="138" class="right coords">33.3152° N, 44.3661° E</text>
+
+      <!-- Flying envelope (script.js moves it along the path) -->
+      <g id="mail">
+        <image href="assets/envelope.png" x="-25" y="-18" width="50" height="36"/>
+      </g>
+    </svg>
+  </section>
+
+  <!-- SCREEN 2: the letter has arrived -->
+  <section id="arrived">
+    <h1>Your letter has arrived</h1>
+    <img id="env" src="assets/envelope.png" alt="">
+    <p id="instruction">Tap to open it</p>
+  </section>
+
+  <!-- SCREEN 3: everything spread on the table -->
+  <section id="table">
+    <p id="hint">Drag things around. Tap to see them up close.</p>
+  </section>
+
+  <!-- Full-screen view of one photo or the letter -->
+  <div id="zoom" hidden>
+    <button id="close" type="button">Close</button>
+    <img id="zoom-image" alt="">
+  </div>
+
+  <!-- Blueprint for the music player (copied by script.js) -->
+  <template id="player-template">
+    <div id="player" class="item">
+      <div id="handle">
+        <span id="disc"></span>
+        <div><b>love you</b><br>a playlist for you</div>
+      </div>
+      <ol id="tracks"></ol>
+      <a id="play" target="_blank" rel="noopener">▶ Play the songs</a>
+    </div>
+  </template>
+
+  <!-- Paper grain -->
+  <div id="grain"></div>
+
+  <script src="config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
