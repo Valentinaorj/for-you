@@ -32,8 +32,8 @@
       <!-- City names and coordinates -->
       <text x="2" y="142">Bogotá</text>
       <text x="2" y="158" class="coords">4.7110° N, 74.0721° W</text>
-      <text x="338" y="122" class="right">Baghdad</text>
-      <text x="338" y="138" class="right coords">33.3152° N, 44.3661° E</text>
+      <text x="338" y="122" class="right">Qaladiza</text>
+      <text x="338" y="138" class="right coords">36.18333° N, 45.12778° W</text>
 
       <!-- Flying envelope (script.js moves it along the path) -->
       <g id="mail">
@@ -56,7 +56,11 @@
 
   <!-- Full-screen view of one photo or the letter -->
   <div id="zoom" hidden>
-    <button id="close" type="button">Close</button>
+    <button id="close" type="button" aria-label="Back">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M19 12H6M12 5l-7 7 7 7"/>
+      </svg>
+    </button>
     <img id="zoom-image" alt="">
   </div>
 

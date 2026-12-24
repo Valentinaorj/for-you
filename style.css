@@ -182,20 +182,6 @@ h1 {
 }
 
 
-/* ---------- 4. Buttons ---------- */
-
-button {
-  margin-top: 30px;
-  padding: 16px 30px;
-  border: 0;
-  border-radius: 40px;
-  font: 600 1.05rem Figtree, sans-serif;
-  color: var(--ink);
-  background: var(--cream);
-  box-shadow: 0 4px 0 #0002;
-}
-
-
 /* ---------- 5. Envelope ---------- */
 
 #env {
@@ -217,24 +203,27 @@ button {
 .item {
   position: absolute;
   background: #fffaf0;
-  box-shadow: 0 6px 18px #25303f40;
+  box-shadow: 0 2px 4px #25303f40;
   touch-action: none;
   user-select: none;
   -webkit-user-select: none;
   -webkit-touch-callout: none;
-  transition: left 0.7s cubic-bezier(0.3, 1.5, 0.5, 1),
-              top 0.7s cubic-bezier(0.3, 1.5, 0.5, 1),
-              transform 0.7s cubic-bezier(0.3, 1.5, 0.5, 1),
-              scale 0.2s;
+  transition: top 0.8s ease-out, scale 0.2s;        /* 0.7s = entrance speed */
   animation: float 3.5s ease-in-out infinite alternate;
 }
 
 /* While being dragged */
 .item.drag {
   scale: 1.05;
-  box-shadow: 0 18px 30px #25303f55;
+  box-shadow: 0 6px 10px #25303f55;
   transition: none;
   animation-play-state: paused;
+}
+
+/* the letter has no white frame */
+.pic:has(img[alt*="letter"]) {
+  padding: 0;
+  background: transparent;
 }
 
 /* Photo frame */
@@ -343,17 +332,8 @@ button {
   width: 100%;
   max-width: 700px;
   margin: auto;
-  animation: pop 0.35s cubic-bezier(0.3, 1.5, 0.5, 1);
+  animation: pop 0.25s ease-out;
 }
-
-#zoom button {
-  position: fixed;
-  top: calc(env(safe-area-inset-top) + 10px);
-  right: 14px;
-  margin: 0;
-  padding: 9px 18px;
-}
-
 
 /* ---------- 9. Animations ---------- */
 
@@ -421,4 +401,45 @@ section.on > :nth-child(3) { animation-delay: 0.4s, 0s; }
   .cloud {
     display: none;
   }
+}
+
+/* ----- Full-screen view ----- */
+
+/* image centered and as large as possible */
+#zoom img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: contain;
+}
+
+
+/* ---------- 4. Back button ---------- */
+
+#zoom button {
+  position: fixed;
+  top: calc(env(safe-area-inset-top) + 12px);
+  left: 12px;
+  z-index: 1;             /* stays above the image */
+  display: grid;
+  place-items: center;    /* centers the arrow */
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  color: var(--cream);
+  background: transparent;
+}
+
+#zoom button svg {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3.5;      /* arrow thickness */
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }

@@ -16,10 +16,10 @@ const SONGS = [
 // width and x are % of screen width, y is % of screen height, tilt is in degrees.
 // Later items land on top of earlier ones.
 const PICTURES = [
-  { file: "photo-1.jpg", width: 42, x: 4, y: 8, tilt: -8 },
-  { file: "photo-2.jpg", width: 40, x: 54, y: 6, tilt: 7 },
-  { file: "photo-3.jpg", width: 40, x: 56, y: 34, tilt: -5 },
-  { file: "letter-1.jpg", width: 56, x: 8, y: 24, tilt: 3 },
+  { file: "assets/image1.webp", width: 42, x: 40, y: 6, tilt: 5 },
+  { file: "assets/image2.webp", width: 42, x: 50, y: 12, tilt: -3 },
+  { file: "assets/image3.webp", width: 42, x: 30, y: 18, tilt: 8 },
+  { file: "assets/letter.webp", width: 80, x: 10, y: 40, tilt: -4 },
 ];
 
-const PLAYER_POSITION = { x: 9, y: 54, tilt: -2 };
+const PLAYER_POSITION = { x: 9, y: 58, tilt: -2 };
