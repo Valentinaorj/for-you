@@ -1,7 +1,26 @@
+// Show the page only when the main images and fonts are ready
+const reveal = () => document.body.classList.add("ready");
+
+const loadImage = (src) =>
+  new Promise((done) => {
+    const image = new Image();
+    image.onload = image.onerror = done;
+    image.src = src;
+  });
+
+Promise.all([
+  loadImage("assets/bkgr.webp"),
+  loadImage("assets/envelope.png"),
+  document.fonts.load('400 1em "Young Serif"'),
+  document.fonts.load("600 1em Figtree"),
+]).then(reveal, reveal);
+
+setTimeout(reveal, 10000); // safety net for a very slow connection
+
 /* =========================================================
-   1. Helpers   2. Countdown   3. Dragging
-   4. Pictures  5. Opening and zoom
-   Dates and pictures are set in config.js
+1. Helpers   2. Countdown   3. Dragging
+4. Pictures  5. Opening and zoom
+Dates and pictures are set in config.js
    ========================================================= */
 
 /* ---------- 1. Helpers ---------- */
@@ -157,6 +176,9 @@ function openZoom(file) {
 // once: true stops a double tap from opening everything twice
 $("#env").addEventListener("click", openLetter, { once: true });
 $("#close").addEventListener("click", () => ($("#zoom").hidden = true));
+
+// download the pictures in advance
+PICTURES.forEach((picture) => (new Image().src = picture.file));
 
 update();
 setInterval(update, 1000);

@@ -11,7 +11,7 @@ CONTENTS
 /* ---------- 1. Colors and base ---------- */
 
 :root {
-  --sky: #6fa3dc;
+  --sky: #87B2B0;
   --cream: #fbf0dc;
   --orange: #f77b42;
   --green: #93a866;
@@ -443,3 +443,6 @@ section.on > :nth-child(3) { animation-delay: 0.4s, 0s; }
   stroke-linecap: round;
   stroke-linejoin: round;
 }
+
+body       { opacity: 0; transition: opacity 0.6s; }
+body.ready { opacity: 1; }
